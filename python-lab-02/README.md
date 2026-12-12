@@ -2,15 +2,6 @@
 
 Ветвления и циклы в Python. Вариант 12.
 
-Для запуска в Windows откройте PowerShell в папке работы. Для запуска другой программы замените имя файла.
-
-python -m venv .venv
-
-    .\.venv\Scripts\python.exe branch.py
-    .\.venv\Scripts\python.exe verify.py
-
-Дробные числа вводятся с точкой. Если в условии не указан другой формат, каждое значение вводится на отдельной строке.
-
 ## Программы и ввод
 
 | Программа | Задание | Что вводить |
@@ -30,5 +21,3 @@ python -m venv .venv
 ## Отчёт и проверка
 
 [PDF](doc/report.pdf) · [Word](doc/report.docx) · [Журнал проверок](results/checks.txt) · [Отладка в VS Code](results/vscode_debug.json)
-
-Успешно пройдено 93 проверок на Python 3.14.6.
