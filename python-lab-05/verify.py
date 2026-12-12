@@ -18,6 +18,12 @@ def main():
             spec.loader.exec_module(module)
             x, y = module.calculate(*(set(s) for s in case['sets']))
             result = subprocess.CompletedProcess([], 0, f'X: {module.format_set(x)}\nY: {module.format_set(y)}\n', '')
+        elif 'function' in case:
+            spec = importlib.util.spec_from_file_location('tested', BASE / case['file'])
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            value = getattr(module, case['function'])(case['input'].rstrip('\n'))
+            result = subprocess.CompletedProcess([], 0, f'Результат: {value}\n', '')
         else:
             result = subprocess.run([sys.executable, str(BASE / case['file'])],
                 input=case['input'], text=True, encoding='utf-8', capture_output=True,
@@ -29,6 +35,15 @@ def main():
         if 'numeric' in case:
             value = float(actual.splitlines()[0].split('=')[1])
             match = abs(value - case['numeric']['target']) <= case['numeric']['tolerance']
+        if 'series' in case and result.returncode == 0:
+            fields = actual.splitlines()
+            match = (
+                abs(float(fields[0].split('=')[1]) - case['series']['target']) <= case['series']['tolerance']
+                and 1 <= int(fields[1].split(':')[1]) <= 1000
+                and float(fields[2].split(':')[1]) <= 1e-10
+                and all(float(line.split(':')[1]) <= 2e-10 for line in fields[4:])
+                and (case['input'].strip() != '0' or int(fields[1].split(':')[1]) == 1)
+            )
         passed = (match and result.returncode == (1 if case['error'] else 0)
                   and not (result.stdout if case['error'] else result.stderr))
         checks.append({**case, 'actual': actual, 'returncode': result.returncode,

@@ -1,0 +1,154 @@
+[
+  {
+    "file": "hello.py",
+    "input": "",
+    "expected": "Hello, Python!\n",
+    "label": "Без ввода",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "zed_example.py",
+    "input": "3\n25.5\n",
+    "expected": "Стоимость покупки: 76.50 руб.\n",
+    "label": "3 / 25.5",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "user.py",
+    "input": "Анна\n18\nКазань\n",
+    "expected": "Имя: Анна\nВозраст: 18\nГород: Казань\n",
+    "label": "Анна / 18 / Казань",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "user.py",
+    "input": "Иван\n0\nОмск\n",
+    "expected": "Имя: Иван\nВозраст: 0\nГород: Омск\n",
+    "label": "Иван / 0 / Омск",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "user.py",
+    "input": "Елена\n120\nТула\n",
+    "expected": "Имя: Елена\nВозраст: 120\nГород: Тула\n",
+    "label": "Елена / 120 / Тула",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "arithmetic.py",
+    "input": "350\n",
+    "expected": "Правильный ответ: 346\nВаш ответ: 350\n",
+    "label": "350",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "arithmetic.py",
+    "input": "346\n",
+    "expected": "Правильный ответ: 346\nВаш ответ: 346\n",
+    "label": "346",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "arithmetic.py",
+    "input": "не знаю\n",
+    "expected": "Правильный ответ: 346\nВаш ответ: не знаю\n",
+    "label": "не знаю",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "numbers.py",
+    "input": "1\n2\n3\n5\n",
+    "expected": "Результат: 0.38\n",
+    "label": "1 / 2 / 3 / 5",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "numbers.py",
+    "input": "-2.5\n1\n2\n1\n",
+    "expected": "Результат: -0.50\n",
+    "label": "-2.5 / 1 / 2 / 1",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "numbers.py",
+    "input": "-3\n3\n1\n1\n",
+    "expected": "Результат: 0.00\n",
+    "label": "-3 / 3 / 1 / 1",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_01.py",
+    "input": "100\n200\n10\n20\n5\n",
+    "expected": "Три компьютера: 990.00\nКомпьютеров (5): 1650.00\n",
+    "label": "100 / 200 / 10 / 20 / 5",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_01.py",
+    "input": "1.25\n2.5\n0.75\n0.50\n1\n",
+    "expected": "Три компьютера: 15.00\nКомпьютеров (1): 5.00\n",
+    "label": "1.25 / 2.5 / 0.75 / 0.50 / 1",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_01.py",
+    "input": "1\n2\n3\n4\n1000\n",
+    "expected": "Три компьютера: 30.00\nКомпьютеров (1000): 10000.00\n",
+    "label": "1 / 2 / 3 / 4 / 1000",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_01.py",
+    "input": "1\n2\n3\n4\n3\n",
+    "expected": "Три компьютера: 30.00\nКомпьютеров (3): 30.00\n",
+    "label": "1 / 2 / 3 / 4 / 3",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_02.py",
+    "input": "357\n8\n",
+    "expected": "Результат: 3857\n",
+    "label": "357 / 8",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_02.py",
+    "input": "100\n0\n",
+    "expected": "Результат: 1000\n",
+    "label": "100 / 0",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_02.py",
+    "input": "909\n0\n",
+    "expected": "Результат: 9009\n",
+    "label": "909 / 0",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_02.py",
+    "input": "999\n9\n",
+    "expected": "Результат: 9999\n",
+    "label": "999 / 9",
+    "error": false,
+    "contains": false
+  }
+]

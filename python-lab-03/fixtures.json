@@ -153,150 +153,6 @@
     "summary": null
   },
   {
-    "file": "individual_01.py",
-    "input": "\n",
-    "expected": "Не найдено\n",
-    "label": "''",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_01.py",
-    "input": "мир\n",
-    "expected": "2\n",
-    "label": "'мир'",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_01.py",
-    "input": "ииии\n",
-    "expected": "2\n4\n",
-    "label": "'ииии'",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_01.py",
-    "input": "Ииiи\n",
-    "expected": "2\n4\n",
-    "label": "'Ииiи'",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_01.py",
-    "input": "иabc\n",
-    "expected": "Не найдено\n",
-    "label": "'иabc'",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_01.py",
-    "input": "аиии\n",
-    "expected": "2\n4\n",
-    "label": "'аиии'",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_02.py",
-    "input": "нк\n",
-    "expected": "Раньше н\n",
-    "label": "нк",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_02.py",
-    "input": "кн\n",
-    "expected": "Раньше к\n",
-    "label": "кн",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_02.py",
-    "input": "аник\n",
-    "expected": "Раньше н\n",
-    "label": "аник",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_02.py",
-    "input": "ккнн\n",
-    "expected": "Раньше к\n",
-    "label": "ккнн",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_02.py",
-    "input": "НКнк\n",
-    "expected": "Раньше н\n",
-    "label": "НКнк",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_03.py",
-    "input": "я\n",
-    "expected": "'я'\n",
-    "label": "я",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_03.py",
-    "input": "мы\n",
-    "expected": "'ым'\n",
-    "label": "мы",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_03.py",
-    "input": "питон\n",
-    "expected": "'итонп'\n",
-    "label": "питон",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_03.py",
-    "input": "Python\n",
-    "expected": "'ythonP'\n",
-    "label": "Python",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
-    "file": "individual_03.py",
-    "input": "ааа\n",
-    "expected": "'ааа'\n",
-    "label": "ааа",
-    "error": false,
-    "contains": false,
-    "summary": null
-  },
-  {
     "file": "justify_text.py",
     "input": "а б в\n6\n",
     "expected": "'а  б в'\nДлина: 6\n",
@@ -304,5 +160,154 @@
     "error": false,
     "contains": false,
     "summary": null
+  },
+  {
+    "file": "individual_01.py",
+    "input": "\n",
+    "expected": "Не найдено\n",
+    "label": "''",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_01.py",
+    "input": "н\n",
+    "expected": "Не найдено\n",
+    "label": "'н'",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_01.py",
+    "input": "ннн\n",
+    "expected": "нн\n",
+    "label": "'ннн'",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_01.py",
+    "input": "нннн\n",
+    "expected": "нн\nнн\n",
+    "label": "'нннн'",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_01.py",
+    "input": "ванна и тонна\n",
+    "expected": "нн\nнн\n",
+    "label": "'ванна и тонна'",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_01.py",
+    "input": "Нн nн нн\n",
+    "expected": "нн\n",
+    "label": "'Нн nн нн'",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_02.py",
+    "input": "без запятых\n",
+    "expected": "Не найдено\n",
+    "label": "'без запятых'",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_02.py",
+    "input": "а, б\n",
+    "expected": "Результат: ' б'\n",
+    "label": "'а, б'",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_02.py",
+    "input": "а,,в\n",
+    "expected": "Результат: ''\n",
+    "label": "'а,,в'",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_02.py",
+    "input": ",начало,конец,ещё\n",
+    "expected": "Результат: 'начало'\n",
+    "label": "',начало,конец,ещё'",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_02.py",
+    "input": "последняя,\n",
+    "expected": "Результат: ''\n",
+    "label": "'последняя,'",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_02.py",
+    "input": "а,  б ,в\n",
+    "expected": "Результат: '  б '\n",
+    "label": "'а,  б ,в'",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_03.py",
+    "input": "\n",
+    "expected": "Результат: процессор\n",
+    "label": "Слово из условия рпроцессо",
+    "error": false,
+    "contains": false
+  },
+  {
+    "file": "individual_03.py",
+    "input": "я\n",
+    "expected": "Результат: я\n",
+    "label": "Функция 'я'",
+    "error": false,
+    "contains": false,
+    "function": "move_first_to_end"
+  },
+  {
+    "file": "individual_03.py",
+    "input": "аб\n",
+    "expected": "Результат: ба\n",
+    "label": "Функция 'аб'",
+    "error": false,
+    "contains": false,
+    "function": "move_first_to_end"
+  },
+  {
+    "file": "individual_03.py",
+    "input": "Пример\n",
+    "expected": "Результат: римерП\n",
+    "label": "Функция 'Пример'",
+    "error": false,
+    "contains": false,
+    "function": "move_first_to_end"
+  },
+  {
+    "file": "individual_03.py",
+    "input": "ааа\n",
+    "expected": "Результат: ааа\n",
+    "label": "Функция 'ааа'",
+    "error": false,
+    "contains": false,
+    "function": "move_first_to_end"
+  },
+  {
+    "file": "individual_03.py",
+    "input": "рпроцессо\n",
+    "expected": "Результат: процессор\n",
+    "label": "Функция 'рпроцессо'",
+    "error": false,
+    "contains": false,
+    "function": "move_first_to_end"
   }
 ]

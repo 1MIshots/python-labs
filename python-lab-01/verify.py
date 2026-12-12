@@ -1,67 +1,70 @@
-"""Проверка полного вывода программ на заранее рассчитанных примерах."""
-
-import json
 from pathlib import Path
+import importlib.util
+import json
+import os
+import re
 import subprocess
 import sys
 
-
-CASES = [
-    ("hello.py", "", "Hello, Python!\n"),
-    ("zed_example.py", "3\n25.5\n", "Стоимость покупки: 76.50 руб.\n"),
-    ("user.py", "Анна\n18\nКазань\n", "Имя: Анна\nВозраст: 18\nГород: Казань\n"),
-    ("user.py", "Иван\n0\nОмск\n", "Имя: Иван\nВозраст: 0\nГород: Омск\n"),
-    ("user.py", "Елена\n120\nТула\n", "Имя: Елена\nВозраст: 120\nГород: Тула\n"),
-    ("arithmetic.py", "350\n", "Правильный ответ: 346\nВаш ответ: 350\n"),
-    ("arithmetic.py", "346\n", "Правильный ответ: 346\nВаш ответ: 346\n"),
-    ("arithmetic.py", "не знаю\n", "Правильный ответ: 346\nВаш ответ: не знаю\n"),
-    ("numbers.py", "1\n2\n3\n5\n", "Результат: 0.38\n"),
-    ("numbers.py", "-2.5\n1\n2\n1\n", "Результат: -0.50\n"),
-    ("numbers.py", "-3\n3\n1\n1\n", "Результат: 0.00\n"),
-    ("individual_01.py", "10\n14\n", "Средний возраст: 12.00\nОтклонение первого возраста: 2.00\nОтклонение второго возраста: 2.00\n"),
-    ("individual_01.py", "0\n120\n", "Средний возраст: 60.00\nОтклонение первого возраста: 60.00\nОтклонение второго возраста: 60.00\n"),
-    ("individual_01.py", "17\n20\n", "Средний возраст: 18.50\nОтклонение первого возраста: 1.50\nОтклонение второго возраста: 1.50\n"),
-    ("individual_01.py", "20\n20\n", "Средний возраст: 20.00\nОтклонение первого возраста: 0.00\nОтклонение второго возраста: 0.00\n"),
-    ("individual_02.py", "123321\n", "Модуль разности сумм: 0\n"),
-    ("individual_02.py", "100999\n", "Модуль разности сумм: 26\n"),
-    ("individual_02.py", "100000\n", "Модуль разности сумм: 1\n"),
-    ("individual_02.py", "999999\n", "Модуль разности сумм: 0\n"),
-]
-
+BASE = Path(__file__).resolve().parent
 
 def main():
-    base = Path(__file__).resolve().parent
-    records = []
-    for filename, stdin, expected in CASES:
-        run = subprocess.run(
-            [sys.executable, "-X", "utf8", str(base / filename)],
-            input=stdin,
-            text=True,
-            capture_output=True,
-            encoding="utf-8",
-            timeout=10,
-        )
-        passed = run.returncode == 0 and run.stdout == expected and not run.stderr
-        records.append({
-            "file": filename, "input": stdin, "expected": expected,
-            "actual": run.stdout, "stderr": run.stderr,
-            "returncode": run.returncode, "passed": passed,
-        })
-    target = base / "results"
-    target.mkdir(exist_ok=True)
-    data = {"python": sys.version.split()[0], "checks": records}
-    (target / "checks.json").write_text(
-        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    lines = [f"Python {data['python']}"]
-    for item in records:
-        lines.append(f"{item['file']} | {item['input'].strip()!r} | {'OK' if item['passed'] else 'FAIL'}")
-    lines.append(f"Успешно: {sum(item['passed'] for item in records)} из {len(records)}")
-    (target / "checks.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(lines[-1])
-    if not all(item["passed"] for item in records):
-        raise SystemExit(1)
+    fixtures = json.loads((BASE / 'fixtures.json').read_text(encoding='utf-8'))
+    checks = []
+    for case in fixtures:
+        if 'sets' in case:
+            spec = importlib.util.spec_from_file_location('tested', BASE / case['file'])
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            x, y = module.calculate(*(set(s) for s in case['sets']))
+            result = subprocess.CompletedProcess([], 0, f'X: {module.format_set(x)}\nY: {module.format_set(y)}\n', '')
+        elif 'function' in case:
+            spec = importlib.util.spec_from_file_location('tested', BASE / case['file'])
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            value = getattr(module, case['function'])(case['input'].rstrip('\n'))
+            result = subprocess.CompletedProcess([], 0, f'Результат: {value}\n', '')
+        else:
+            result = subprocess.run([sys.executable, str(BASE / case['file'])],
+                input=case['input'], text=True, encoding='utf-8', capture_output=True,
+                env={**os.environ, 'PYTHONIOENCODING': 'utf-8', 'PYTHONUTF8': '1'}, timeout=10)
+        actual = result.stderr if case['error'] else result.stdout
+        expected = case['expected']
+        match = (all(line in actual.splitlines() for line in expected)
+                 if case['contains'] else actual == expected)
+        if 'numeric' in case:
+            value = float(actual.splitlines()[0].split('=')[1])
+            match = abs(value - case['numeric']['target']) <= case['numeric']['tolerance']
+        if 'series' in case and result.returncode == 0:
+            fields = actual.splitlines()
+            match = (
+                abs(float(fields[0].split('=')[1]) - case['series']['target']) <= case['series']['tolerance']
+                and 1 <= int(fields[1].split(':')[1]) <= 1000
+                and float(fields[2].split(':')[1]) <= 1e-10
+                and all(float(line.split(':')[1]) <= 2e-10 for line in fields[4:])
+                and (case['input'].strip() != '0' or int(fields[1].split(':')[1]) == 1)
+            )
+        passed = (match and result.returncode == (1 if case['error'] else 0)
+                  and not (result.stdout if case['error'] else result.stderr))
+        checks.append({**case, 'actual': actual, 'returncode': result.returncode,
+                       'stdout': result.stdout, 'stderr': result.stderr, 'passed': passed})
+    results = BASE / 'results'
+    results.mkdir(exist_ok=True)
+    report = {'python': sys.version.split()[0], 'checks': checks,
+              'passed': sum(c['passed'] for c in checks), 'total': len(checks)}
+    (results / 'checks.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+    lines = [f"Python {report['python']}; {report['passed']}/{report['total']}"]
+    for case in checks:
+        lines.extend([case['file'] + ' | ' + case['label'], 'INPUT: ' + repr(case['input']),
+                      'EXPECTED: ' + repr(case['expected']), 'STDOUT: ' + repr(case['stdout']),
+                      'STDERR: ' + repr(case['stderr']), 'EXIT: ' + str(case['returncode']),
+                      'PASS' if case['passed'] else 'FAIL', ''])
+    (results / 'checks.txt').write_text('\n'.join(lines), encoding='utf-8')
+    print(lines[0])
+    for case in checks:
+        if not case['passed']:
+            print('FAIL', case['file'], case['label'], repr(case['actual']))
+    return 0 if report['passed'] == report['total'] else 1
 
-
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    sys.exit(main())

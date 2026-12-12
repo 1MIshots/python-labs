@@ -1,47 +1,33 @@
 # Лабораторная работа 1
 
-Основы Python и работа в VS Code и Zed.
+Основы Python и работа в VS Code и Zed. Вариант 12.
 
-## Запуск в Windows
+Для запуска в Windows откройте PowerShell в папке работы. Для запуска другой программы замените имя файла.
 
-Требуется Python 3.14.
-
-```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe --version
-.\.venv\Scripts\python.exe hello.py
-.\.venv\Scripts\python.exe individual_01.py
-.\.venv\Scripts\python.exe individual_02.py
-```
 
-Вводите каждое значение на отдельной строке. Дробная часть отделяется точкой.
+    .\.venv\Scripts\python.exe hello.py
+    .\.venv\Scripts\python.exe verify.py
 
-| Файл | Входные данные |
-| --- | --- |
-| hello.py | Нет |
-| zed_example.py | Количество тетрадей, цена одной тетради |
-| user.py | Непустое имя, целый возраст 0–120, непустой город |
-| arithmetic.py | Непустая строка с ответом |
-| numbers.py | a, b, c, d; c + d не равно 0 |
-| individual_01.py | Целые x, y от 0 до 120 |
-| individual_02.py | Положительное шестизначное целое n |
+Дробные числа вводятся с точкой. Если в условии не указан другой формат, каждое значение вводится на отдельной строке.
 
-## VS Code и Zed
+## Программы и ввод
 
-Откройте одну и ту же папку проекта в обоих редакторах. В VS Code выполните
-`Python: Select Interpreter`, в Zed — `toolchain: select` и выберите
-`.venv/Scripts/python.exe`. Для проверки выполните в терминале:
+| Программа | Задание | Что вводить |
+| --- | --- | --- |
+| [hello.py](hello.py) | Первый запуск | Без ввода. |
+| [zed_example.py](zed_example.py) | Стоимость покупки | Количество тетрадей, затем цена. |
+| [user.py](user.py) | Знакомство с пользователем | Имя, возраст, город. |
+| [arithmetic.py](arithmetic.py) | Арифметический пример | Ответ одной строкой. |
+| [numbers.py](numbers.py) | Отношение сумм | Четыре числа a, b, c, d по одному на строку. |
+| [individual_01.py](individual_01.py) | Индивидуальное задание 1. Стоимость компьютеров | Четыре цены в указанном порядке, затем n. |
+| [individual_02.py](individual_02.py) | Индивидуальное задание 2. Вставка цифры в число | Трёхзначное число, затем вставляемая цифра. |
 
-```powershell
-.\.venv\Scripts\python.exe -c "import sys; print(sys.executable)"
-```
+## Отчёт и проверка
 
-Для отладки `individual_02.py` установите точку останова на строке 5 перед
-вычислением `difference`. При вводе `100999` перед этой строкой должны быть
-`first_sum = 1`, `last_sum = 27`; после шага — `difference = 26`.
-Запустите команду `debugger: start` и выберите текущий файл Python.
+[PDF](doc/report.pdf) · [Word](doc/report.docx) · [Журнал проверок](results/checks.txt) · [Отладка в VS Code](results/vscode_debug.json)
 
-## Проверка в VS Code
+Успешно пройдено 19 проверок на Python 3.14.6.
 
-Проверено в VS Code 1.144.0 и Python.Все проверки verify.py успешно запущены из
-VS Code.
+[Отладка в Zed 1.25.3](results/zed_debug.json). Остановка на строке 6 в individual_02.py.
+Контрольный ввод — 357 и 8. После одного шага получается 3857.

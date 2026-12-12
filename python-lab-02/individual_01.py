@@ -1,20 +1,29 @@
+from decimal import Decimal
 import sys
 
+
 def main():
-    x = float(input())
-    if not 0 <= x <= 1000:
-        print('Ошибка: масса вне [0, 1000]', file=sys.stderr)
+    wallpaper = Decimal(input())
+    paint = Decimal(input())
+    if not all(x.is_finite() and x >= 0 for x in (wallpaper, paint)):
+        print('Ошибка: цены должны быть неотрицательными', file=sys.stderr)
         return 1
-    if x <= 50:
-        payment = 0.30 * x
-    elif x <= 75:
-        payment = 0.50 * x
-    elif x <= 90:
-        payment = 0.65 * x
+    subtotal = 8 * wallpaper + 2 * paint
+    if subtotal < 200:
+        discount = 0
+    elif subtotal < 500:
+        discount = 3
+    elif subtotal < 800:
+        discount = 5
+    elif subtotal <= 1000:
+        discount = 7
     else:
-        payment = 0.70 * x + 20
-    print(f'Оплата: {payment:.2f} руб.')
+        discount = 9
+    total = subtotal * (100 - discount) / 100
+    print(f'Скидка: {discount}%')
+    print(f'К оплате: {total:.2f} руб.')
     return 0
+
 
 if __name__ == '__main__':
     sys.exit(main())

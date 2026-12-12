@@ -1,16 +1,21 @@
+from math import isfinite
+from statistics import mean
 import sys
 
+
 def main():
-    grades = tuple(map(int, input().split()))
-    if any(grade not in (2, 3, 4, 5) for grade in grades):
-        print('Ошибка: оценки должны быть от 2 до 5', file=sys.stderr)
+    measurements = tuple(map(float, input().split()))
+    if not measurements or not all(map(isfinite, measurements)):
+        print('Ошибка: нужен непустой кортеж конечных чисел', file=sys.stderr)
         return 1
-    frequencies = tuple(grades.count(grade) for grade in (2, 3, 4, 5))
-    twos, threes, fours, fives = frequencies
-    print('Оценки:', grades)
-    print('Частоты:', frequencies)
-    print(f'Двоек: {twos}; троек: {threes}; четвёрок: {fours}; пятёрок: {fives}')
+    summary = min(measurements), max(measurements), mean(measurements)
+    minimum, maximum, average = summary
+    print(f'Исходный кортеж: {measurements}')
+    print(f'Минимум: {minimum:.6f}')
+    print(f'Максимум: {maximum:.6f}')
+    print(f'Среднее: {average:.6f}')
     return 0
+
 
 if __name__ == '__main__':
     sys.exit(main())

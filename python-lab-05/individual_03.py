@@ -50,16 +50,22 @@ def main():
                 print('Ошибка: запись отклонена')
                 continue
             people.append({'name': name, 'phone': phone, 'birth': birth})
-            people.sort(key=lambda item: item['phone'][:3])
+            people.sort(key=lambda item: item['name'].casefold())
             print('Добавлено')
         elif command == 'list' and not argument:
             show(people)
-        elif command == 'select' and argument:
-            selected = [item for item in people
-                        if item['name'].split()[0].casefold() == argument.casefold()]
+        elif command == 'select':
+            try:
+                month = int(argument)
+                if not 1 <= month <= 12:
+                    raise ValueError
+            except ValueError:
+                print('Ошибка: нужен месяц от 1 до 12')
+                continue
+            selected = [item for item in people if item['birth'][1] == month]
             show(selected)
         elif command == 'help' and not argument:
-            print('add, list, select ФАМИЛИЯ, help, exit')
+            print('add, list, select МЕСЯЦ, help, exit')
         else:
             print('Ошибка: неизвестная команда')
     return 0

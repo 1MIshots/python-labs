@@ -1,8 +1,11 @@
+def move_first_to_end(word):
+    return word[1:] + word[0]
+
+
 def main():
-    word = input()
-    # По условию слово непустое.
-    result = word[1:] + word[0]
-    print(repr(result))
+    word = 'рпроцессо'
+    print(f'Результат: {move_first_to_end(word)}')
+
 
 if __name__ == '__main__':
     main()

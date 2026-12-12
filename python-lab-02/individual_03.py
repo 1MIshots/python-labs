@@ -1,16 +1,17 @@
 import sys
 
+
 def main():
-    n = int(input())
-    if not 1 <= n <= 100000:
-        print('Ошибка: n вне [1, 100000]', file=sys.stderr)
+    amount = int(input())
+    if not 0 <= amount <= 100000:
+        print('Ошибка: сумма вне [0, 100000]', file=sys.stderr)
         return 1
-    divisors = []
-    for k in range(1, n + 1):
-        if n % k == 0:
-            divisors.append(k)
-    print('Делители:', *divisors)
+    remaining = amount
+    for denomination in (500, 100, 10, 5, 2, 1):
+        count, remaining = divmod(remaining, denomination)
+        print(f'{denomination} руб.: {count}')
     return 0
+
 
 if __name__ == '__main__':
     sys.exit(main())

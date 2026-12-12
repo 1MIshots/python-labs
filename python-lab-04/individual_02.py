@@ -1,27 +1,33 @@
+from math import isfinite
 import sys
+
 
 def main():
     numbers = list(map(float, input().split()))
-    if not numbers:
-        print('Ошибка: пустой список', file=sys.stderr)
+    if not numbers or not all(map(isfinite, numbers)):
+        print('Ошибка: нужен непустой список конечных чисел', file=sys.stderr)
         return 1
-    zero_count = 0
-    minimum = 0
+    a = float(input())
+    b = float(input())
+    if not (isfinite(a) and isfinite(b) and a <= b):
+        print('Ошибка: требуется a <= b', file=sys.stderr)
+        return 1
+    maximum = 0
+    count = 0
     for i, number in enumerate(numbers):
-        if number == 0:
-            zero_count += 1
-        if number < numbers[minimum]:
-            minimum = i
-    total = 0.0
-    for number in numbers[minimum + 1:]:
-        total += number
-    ordered = sorted(numbers, key=abs)
-    print('Исходный:', numbers)
-    print(f'Нулей: {zero_count}')
-    print(f'Первый минимум: {minimum}')
-    print(f'Сумма после: {total:.6f}')
-    print('По модулю:', ordered)
+        if a <= number <= b:
+            count += 1
+        if number > numbers[maximum]:
+            maximum = i
+    tail_sum = sum(numbers[maximum + 1:])
+    ordered = sorted(numbers, key=abs, reverse=True)
+    print(f'Исходный: {numbers}')
+    print(f'Количество в отрезке: {count}')
+    print(f'Первый максимум: {maximum}')
+    print(f'Сумма после: {tail_sum:.6f}')
+    print(f'По убыванию модуля: {ordered}')
     return 0
+
 
 if __name__ == '__main__':
     sys.exit(main())

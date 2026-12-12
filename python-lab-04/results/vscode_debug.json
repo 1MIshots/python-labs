@@ -89,7 +89,7 @@
           }
         }
       ],
-      "output": "ptvsddebugpyPython: 3.14.6\nInterpreter: c:\\Users\\mansu\\Documents\\Codex\\2026-11-01\\https-disk-yandex-ru-d-yt9rq8lg9aq-3\\outputs\\Python_ЛР1-5_Вариант_13\\python-lab-01\\.venv\\Scripts\\python.exe\nИндекс минимума: 1\nИндекс максимума: 0\nПоложительных между: 0\n",
+      "output": "ptvsddebugpyPython: 3.14.6\nИндекс минимума: 1\nИндекс максимума: 0\nПоложительных между: 0",
       "passed": true
     },
     {
@@ -98,10 +98,10 @@
       "input": "",
       "noBreakpoint": true,
       "outputContains": [
-        "49/49"
+        "50/50"
       ],
       "stops": [],
-      "output": "ptvsddebugpyPython: 3.14.6\nInterpreter: c:\\Users\\mansu\\Documents\\Codex\\2026-11-01\\https-disk-yandex-ru-d-yt9rq8lg9aq-3\\outputs\\Python_ЛР1-5_Вариант_13\\python-lab-01\\.venv\\Scripts\\python.exe\nPython 3.14.6; 49/49\n",
+      "output": "ptvsddebugpyPython: 3.14.6\nPython 3.14.6; 50/50",
       "passed": true
     }
   ]

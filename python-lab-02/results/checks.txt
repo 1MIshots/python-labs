@@ -1,4 +1,4 @@
-Python 3.14.6; 85/85
+Python 3.14.6; 93/93
 branch.py | 0
 INPUT: '0\n'
 EXPECTED: 'y = 1.000000\n'
@@ -463,202 +463,274 @@ STDERR: 'Ошибка: x вне [0.1, 1]\n'
 EXIT: 1
 PASS
 
-individual_01.py | 0
+individual_01.py | 0 / 99.995
+INPUT: '0\n99.995\n'
+EXPECTED: 'Скидка: 0%\nК оплате: 199.99 руб.\n'
+STDOUT: 'Скидка: 0%\nК оплате: 199.99 руб.\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_01.py | 0 / 100
+INPUT: '0\n100\n'
+EXPECTED: 'Скидка: 3%\nК оплате: 194.00 руб.\n'
+STDOUT: 'Скидка: 3%\nК оплате: 194.00 руб.\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_01.py | 0 / 249.995
+INPUT: '0\n249.995\n'
+EXPECTED: 'Скидка: 3%\nК оплате: 484.99 руб.\n'
+STDOUT: 'Скидка: 3%\nК оплате: 484.99 руб.\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_01.py | 0 / 250
+INPUT: '0\n250\n'
+EXPECTED: 'Скидка: 5%\nК оплате: 475.00 руб.\n'
+STDOUT: 'Скидка: 5%\nК оплате: 475.00 руб.\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_01.py | 0 / 399.995
+INPUT: '0\n399.995\n'
+EXPECTED: 'Скидка: 5%\nК оплате: 759.99 руб.\n'
+STDOUT: 'Скидка: 5%\nК оплате: 759.99 руб.\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_01.py | 0 / 400
+INPUT: '0\n400\n'
+EXPECTED: 'Скидка: 7%\nК оплате: 744.00 руб.\n'
+STDOUT: 'Скидка: 7%\nК оплате: 744.00 руб.\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_01.py | 0 / 500
+INPUT: '0\n500\n'
+EXPECTED: 'Скидка: 7%\nК оплате: 930.00 руб.\n'
+STDOUT: 'Скидка: 7%\nК оплате: 930.00 руб.\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_01.py | 0 / 500.005
+INPUT: '0\n500.005\n'
+EXPECTED: 'Скидка: 9%\nК оплате: 910.01 руб.\n'
+STDOUT: 'Скидка: 9%\nК оплате: 910.01 руб.\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_01.py | 0 / 0
+INPUT: '0\n0\n'
+EXPECTED: 'Скидка: 0%\nК оплате: 0.00 руб.\n'
+STDOUT: 'Скидка: 0%\nК оплате: 0.00 руб.\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_01.py | 25 / 100
+INPUT: '25\n100\n'
+EXPECTED: 'Скидка: 3%\nК оплате: 388.00 руб.\n'
+STDOUT: 'Скидка: 3%\nК оплате: 388.00 руб.\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_01.py | -1 / 20
+INPUT: '-1\n20\n'
+EXPECTED: 'Ошибка: цены должны быть неотрицательными\n'
+STDOUT: ''
+STDERR: 'Ошибка: цены должны быть неотрицательными\n'
+EXIT: 1
+PASS
+
+individual_02.py | Совпадение
+0 0 2 0 0 2
+INPUT: '0\n0\n2\n0\n0\n2\n'
+EXPECTED: 'Бесконечно много\n'
+STDOUT: 'Бесконечно много\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_02.py | Концентрические
+0 0 2 0 0 1
+INPUT: '0\n0\n2\n0\n0\n1\n'
+EXPECTED: '0\n'
+STDOUT: '0\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_02.py | Внутреннее касание
+0 0 2 1 0 1
+INPUT: '0\n0\n2\n1\n0\n1\n'
+EXPECTED: '1\n'
+STDOUT: '1\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_02.py | Внешнее касание
+0 0 2 3 0 1
+INPUT: '0\n0\n2\n3\n0\n1\n'
+EXPECTED: '1\n'
+STDOUT: '1\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_02.py | Две точки
+0 0 2 2 0 1
+INPUT: '0\n0\n2\n2\n0\n1\n'
+EXPECTED: '2\n'
+STDOUT: '2\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_02.py | Вне друг друга
+0 0 2 4 0 1
+INPUT: '0\n0\n2\n4\n0\n1\n'
+EXPECTED: '0\n'
+STDOUT: '0\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_02.py | Вложение без касания
+0 0 5 1 1 1
+INPUT: '0\n0\n5\n1\n1\n1\n'
+EXPECTED: '0\n'
+STDOUT: '0\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_02.py | Дробное касание
+0 0 0.1 0.3 0.4 0.4
+INPUT: '0\n0\n0.1\n0.3\n0.4\n0.4\n'
+EXPECTED: '1\n'
+STDOUT: '1\n'
+STDERR: ''
+EXIT: 0
+PASS
+
+individual_02.py | 0 / 0 / 0 / 1 / 0 / 1
+INPUT: '0\n0\n0\n1\n0\n1\n'
+EXPECTED: 'Ошибка: радиусы должны быть положительными\n'
+STDOUT: ''
+STDERR: 'Ошибка: радиусы должны быть положительными\n'
+EXIT: 1
+PASS
+
+individual_03.py | 0
 INPUT: '0\n'
-EXPECTED: 'Оплата: 0.00 руб.\n'
-STDOUT: 'Оплата: 0.00 руб.\n'
+EXPECTED: '500 руб.: 0\n100 руб.: 0\n10 руб.: 0\n5 руб.: 0\n2 руб.: 0\n1 руб.: 0\n'
+STDOUT: '500 руб.: 0\n100 руб.: 0\n10 руб.: 0\n5 руб.: 0\n2 руб.: 0\n1 руб.: 0\n'
 STDERR: ''
 EXIT: 0
-PASS
-
-individual_01.py | 50
-INPUT: '50\n'
-EXPECTED: 'Оплата: 15.00 руб.\n'
-STDOUT: 'Оплата: 15.00 руб.\n'
-STDERR: ''
-EXIT: 0
-PASS
-
-individual_01.py | 50.001
-INPUT: '50.001\n'
-EXPECTED: 'Оплата: 25.00 руб.\n'
-STDOUT: 'Оплата: 25.00 руб.\n'
-STDERR: ''
-EXIT: 0
-PASS
-
-individual_01.py | 75
-INPUT: '75\n'
-EXPECTED: 'Оплата: 37.50 руб.\n'
-STDOUT: 'Оплата: 37.50 руб.\n'
-STDERR: ''
-EXIT: 0
-PASS
-
-individual_01.py | 75.001
-INPUT: '75.001\n'
-EXPECTED: 'Оплата: 48.75 руб.\n'
-STDOUT: 'Оплата: 48.75 руб.\n'
-STDERR: ''
-EXIT: 0
-PASS
-
-individual_01.py | 90
-INPUT: '90\n'
-EXPECTED: 'Оплата: 58.50 руб.\n'
-STDOUT: 'Оплата: 58.50 руб.\n'
-STDERR: ''
-EXIT: 0
-PASS
-
-individual_01.py | 90.001
-INPUT: '90.001\n'
-EXPECTED: 'Оплата: 83.00 руб.\n'
-STDOUT: 'Оплата: 83.00 руб.\n'
-STDERR: ''
-EXIT: 0
-PASS
-
-individual_01.py | 1000
-INPUT: '1000\n'
-EXPECTED: 'Оплата: 720.00 руб.\n'
-STDOUT: 'Оплата: 720.00 руб.\n'
-STDERR: ''
-EXIT: 0
-PASS
-
-individual_01.py | -.1
-INPUT: '-.1\n'
-EXPECTED: 'Ошибка: масса вне [0, 1000]\n'
-STDOUT: ''
-STDERR: 'Ошибка: масса вне [0, 1000]\n'
-EXIT: 1
-PASS
-
-individual_02.py | 12; 3
-INPUT: '12\n3\n'
-EXPECTED: 'Делится\n'
-STDOUT: 'Делится\n'
-STDERR: ''
-EXIT: 0
-PASS
-
-individual_02.py | 13; 3
-INPUT: '13\n3\n'
-EXPECTED: 'Не делится\n'
-STDOUT: 'Не делится\n'
-STDERR: ''
-EXIT: 0
-PASS
-
-individual_02.py | 1; 1
-INPUT: '1\n1\n'
-EXPECTED: 'Делится\n'
-STDOUT: 'Делится\n'
-STDERR: ''
-EXIT: 0
-PASS
-
-individual_02.py | 2; 5
-INPUT: '2\n5\n'
-EXPECTED: 'Не делится\n'
-STDOUT: 'Не делится\n'
-STDERR: ''
-EXIT: 0
-PASS
-
-individual_02.py | 1; 0
-INPUT: '1\n0\n'
-EXPECTED: 'Ошибка: нужны натуральные числа\n'
-STDOUT: ''
-STDERR: 'Ошибка: нужны натуральные числа\n'
-EXIT: 1
 PASS
 
 individual_03.py | 1
 INPUT: '1\n'
-EXPECTED: 'Делители: 1\n'
-STDOUT: 'Делители: 1\n'
+EXPECTED: '500 руб.: 0\n100 руб.: 0\n10 руб.: 0\n5 руб.: 0\n2 руб.: 0\n1 руб.: 1\n'
+STDOUT: '500 руб.: 0\n100 руб.: 0\n10 руб.: 0\n5 руб.: 0\n2 руб.: 0\n1 руб.: 1\n'
 STDERR: ''
 EXIT: 0
 PASS
 
-individual_03.py | 13
-INPUT: '13\n'
-EXPECTED: 'Делители: 1 13\n'
-STDOUT: 'Делители: 1 13\n'
+individual_03.py | 687
+INPUT: '687\n'
+EXPECTED: '500 руб.: 1\n100 руб.: 1\n10 руб.: 8\n5 руб.: 1\n2 руб.: 1\n1 руб.: 0\n'
+STDOUT: '500 руб.: 1\n100 руб.: 1\n10 руб.: 8\n5 руб.: 1\n2 руб.: 1\n1 руб.: 0\n'
 STDERR: ''
 EXIT: 0
 PASS
 
-individual_03.py | 12
-INPUT: '12\n'
-EXPECTED: 'Делители: 1 2 3 4 6 12\n'
-STDOUT: 'Делители: 1 2 3 4 6 12\n'
+individual_03.py | 689
+INPUT: '689\n'
+EXPECTED: '500 руб.: 1\n100 руб.: 1\n10 руб.: 8\n5 руб.: 1\n2 руб.: 2\n1 руб.: 0\n'
+STDOUT: '500 руб.: 1\n100 руб.: 1\n10 руб.: 8\n5 руб.: 1\n2 руб.: 2\n1 руб.: 0\n'
 STDERR: ''
 EXIT: 0
 PASS
 
-individual_03.py | 6
-INPUT: '6\n'
-EXPECTED: 'Делители: 1 2 3 6\n'
-STDOUT: 'Делители: 1 2 3 6\n'
+individual_03.py | 999
+INPUT: '999\n'
+EXPECTED: '500 руб.: 1\n100 руб.: 4\n10 руб.: 9\n5 руб.: 1\n2 руб.: 2\n1 руб.: 0\n'
+STDOUT: '500 руб.: 1\n100 руб.: 4\n10 руб.: 9\n5 руб.: 1\n2 руб.: 2\n1 руб.: 0\n'
 STDERR: ''
 EXIT: 0
 PASS
 
 individual_03.py | 100000
 INPUT: '100000\n'
-EXPECTED: 'Делители: 1 2 4 5 8 10 16 20 25 32 40 50 80 100 125 160 200 250 400 500 625 800 1000 1250 2000 2500 3125 4000 5000 6250 10000 12500 20000 25000 50000 100000\n'
-STDOUT: 'Делители: 1 2 4 5 8 10 16 20 25 32 40 50 80 100 125 160 200 250 400 500 625 800 1000 1250 2000 2500 3125 4000 5000 6250 10000 12500 20000 25000 50000 100000\n'
+EXPECTED: '500 руб.: 200\n100 руб.: 0\n10 руб.: 0\n5 руб.: 0\n2 руб.: 0\n1 руб.: 0\n'
+STDOUT: '500 руб.: 200\n100 руб.: 0\n10 руб.: 0\n5 руб.: 0\n2 руб.: 0\n1 руб.: 0\n'
 STDERR: ''
 EXIT: 0
 PASS
 
-individual_03.py | 0
-INPUT: '0\n'
-EXPECTED: 'Ошибка: n вне [1, 100000]\n'
+individual_03.py | -1
+INPUT: '-1\n'
+EXPECTED: 'Ошибка: сумма вне [0, 100000]\n'
 STDOUT: ''
-STDERR: 'Ошибка: n вне [1, 100000]\n'
+STDERR: 'Ошибка: сумма вне [0, 100000]\n'
+EXIT: 1
+PASS
+
+individual_03.py | 100001
+INPUT: '100001\n'
+EXPECTED: 'Ошибка: сумма вне [0, 100000]\n'
+STDOUT: ''
+STDERR: 'Ошибка: сумма вне [0, 100000]\n'
 EXIT: 1
 PASS
 
 individual_04.py | -1
 INPUT: '-1\n'
-EXPECTED: ['sinh = -1.1752011936']
-STDOUT: 'sinh = -1.1752011936\nЧленов: 8\nОценка остатка: 7.647e-13\nПроверка 50 членов: -1.175201193644\nРасхождение: 2.665e-15\nРасхождение с math.sinh: 2.665e-15\n'
+EXPECTED: 'cos = 0.5403023059\n'
+STDOUT: 'cos = 0.5403023059\nЧленов: 8\nОценка остатка: 1.147e-11\nПроверка 50 членов: 0.540302305868\nРасхождение: 4.774e-14\nРасхождение с math.cos: 4.774e-14\n'
 STDERR: ''
 EXIT: 0
 PASS
 
 individual_04.py | -0.5
 INPUT: '-0.5\n'
-EXPECTED: ['sinh = -0.5210953055']
-STDOUT: 'sinh = -0.5210953055\nЧленов: 6\nОценка остатка: 1.223e-11\nПроверка 50 членов: -0.521095305494\nРасхождение: 1.965e-14\nРасхождение с math.sinh: 1.965e-14\n'
+EXPECTED: 'cos = 0.8775825619\n'
+STDOUT: 'cos = 0.8775825619\nЧленов: 7\nОценка остатка: 5.097e-13\nПроверка 50 членов: 0.877582561890\nРасхождение: 6.661e-16\nРасхождение с math.cos: 6.661e-16\n'
 STDERR: ''
 EXIT: 0
 PASS
 
 individual_04.py | 0
 INPUT: '0\n'
-EXPECTED: ['sinh = 0.0000000000']
-STDOUT: 'sinh = 0.0000000000\nЧленов: 1\nОценка остатка: 0.000e+00\nПроверка 50 членов: 0.000000000000\nРасхождение: 0.000e+00\nРасхождение с math.sinh: 0.000e+00\n'
+EXPECTED: 'cos = 1.0000000000\n'
+STDOUT: 'cos = 1.0000000000\nЧленов: 1\nОценка остатка: 0.000e+00\nПроверка 50 членов: 1.000000000000\nРасхождение: 0.000e+00\nРасхождение с math.cos: 0.000e+00\n'
 STDERR: ''
 EXIT: 0
 PASS
 
 individual_04.py | 0.5
 INPUT: '0.5\n'
-EXPECTED: ['sinh = 0.5210953055']
-STDOUT: 'sinh = 0.5210953055\nЧленов: 6\nОценка остатка: 1.223e-11\nПроверка 50 членов: 0.521095305494\nРасхождение: 1.965e-14\nРасхождение с math.sinh: 1.965e-14\n'
+EXPECTED: 'cos = 0.8775825619\n'
+STDOUT: 'cos = 0.8775825619\nЧленов: 7\nОценка остатка: 5.097e-13\nПроверка 50 членов: 0.877582561890\nРасхождение: 6.661e-16\nРасхождение с math.cos: 6.661e-16\n'
 STDERR: ''
 EXIT: 0
 PASS
 
 individual_04.py | 1
 INPUT: '1\n'
-EXPECTED: ['sinh = 1.1752011936']
-STDOUT: 'sinh = 1.1752011936\nЧленов: 8\nОценка остатка: 7.647e-13\nПроверка 50 членов: 1.175201193644\nРасхождение: 2.665e-15\nРасхождение с math.sinh: 2.665e-15\n'
+EXPECTED: 'cos = 0.5403023059\n'
+STDOUT: 'cos = 0.5403023059\nЧленов: 8\nОценка остатка: 1.147e-11\nПроверка 50 членов: 0.540302305868\nРасхождение: 4.774e-14\nРасхождение с math.cos: 4.774e-14\n'
 STDERR: ''
 EXIT: 0
 PASS

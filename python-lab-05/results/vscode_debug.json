@@ -100,7 +100,7 @@
           }
         }
       ],
-      "output": "ptvsddebugpyPython: 3.14.6\nInterpreter: c:\\Users\\mansu\\Documents\\Codex\\2026-11-01\\https-disk-yandex-ru-d-yt9rq8lg9aq-3\\outputs\\Python_ЛР1-5_Вариант_13\\python-lab-01\\.venv\\Scripts\\python.exe\nДобавлено\nДобавлено\nДобавлено\n1. Андреева А.А. | техник | 2015\n",
+      "output": "ptvsddebugpyPython: 3.14.6\nДобавлено\nДобавлено\nДобавлено\n1. Андреева А.А. | техник | 2015",
       "passed": true
     },
     {
@@ -112,7 +112,7 @@
         "43/43"
       ],
       "stops": [],
-      "output": "ptvsddebugpyPython: 3.14.6\nInterpreter: c:\\Users\\mansu\\Documents\\Codex\\2026-11-01\\https-disk-yandex-ru-d-yt9rq8lg9aq-3\\outputs\\Python_ЛР1-5_Вариант_13\\python-lab-01\\.venv\\Scripts\\python.exe\nPython 3.14.6; 43/43\n",
+      "output": "ptvsddebugpyPython: 3.14.6\nPython 3.14.6; 43/43",
       "passed": true
     }
   ]
