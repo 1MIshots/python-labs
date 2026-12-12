@@ -2,13 +2,6 @@
 
 Основы Python и работа в VS Code и Zed. Вариант 12.
 
-Для запуска в Windows откройте PowerShell в папке работы. Для запуска другой программы замените имя файла.
-
-python -m venv .venv
-
-    .\.venv\Scripts\python.exe hello.py
-    .\.venv\Scripts\python.exe verify.py
-
 Дробные числа вводятся с точкой. Если в условии не указан другой формат, каждое значение вводится на отдельной строке.
 
 ## Программы и ввод
@@ -26,8 +19,6 @@ python -m venv .venv
 ## Отчёт и проверка
 
 [PDF](doc/report.pdf) · [Word](doc/report.docx) · [Журнал проверок](results/checks.txt) · [Отладка в VS Code](results/vscode_debug.json)
-
-Успешно пройдено 19 проверок на Python 3.14.6.
 
 [Отладка в Zed 1.25.3](results/zed_debug.json). Остановка на строке 6 в individual_02.py.
 Контрольный ввод — 357 и 8. После одного шага получается 3857.
